@@ -1,0 +1,77 @@
+# Marlo's Tackle
+
+A new villager for your island: Marlo, a lazy bear who runs a fishing shop out of his house.
+A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), the PC version of Animal Crossing: New Horizons 3.0.3.
+
+> **Before you play:** back up your save (the game's `user` folder). Game version 3.0.3 only. English texts. Not tested online.
+
+![Marlo's shop](screenshots/1_marlo_log_cabin.png)
+
+## What you get
+
+- **A walk-in shop.** Marlo stands behind his counter until 10 PM, then goes out. No phone app: go see him, or find him on the island.
+- **A real tackle shop inside.** Log walls, shelves of gear, a fish tank, and a tape deck playing music. The menus have their own splashy sounds.
+- **Fish for bells.** He pays twice what Nook's pays. His stock has fishing gear, rods, nets and fishy furniture that changes every day.
+- **A fishing barrel.** Pick what you like, or press Y and pick how many, then pay for all of it at once, from your bank savings first.
+- **Six new rods.** Five of them help you fish: more time to react, faster reeling or better fish. They never break.
+  Each has its own look, in your hands and in your pockets.
+- **Five special baits.** For bigger fish, night fish, or fish the museum doesn't have yet. They are items you throw like fish bait,
+  and each leaves crumbs of its own color in the water.
+- **Two quests.** A fish of the day for bells or a DIY recipe, and five rare fish for his best rod.
+- **Customer ranks.** Bring him 3, 10 and 25 fish to become a Regular, a Good bud and his Best bud. Each rank sends a letter with
+  special bait, and his Best bud gets a photo you can't get anywhere else.
+- **A warm welcome.** The morning he opens, Marlo sends you a letter with a few baits. On your first visit he shows you around, and later he
+  drops a fishing tip now and then.
+
+| | |
+| --- | --- |
+| ![Rods](screenshots/4_rods.png) | ![Fish of the day](screenshots/5_fish_of_the_day.png) |
+| ![Worm bait in the water](screenshots/6_worm_bait_in_water.png) | ![How many?](screenshots/7_how_many.png) |
+
+## Install
+
+1. Download `Marlos-Tackle-1.1.0.zip` from [Releases](../../releases) and unzip it.
+2. Open **Make Marlo.html** in an up-to-date browser and follow it. It makes `marlo.zip` from your own game files. Nothing is uploaded.
+3. Close the game and **make a copy of its `user` folder**. That is your island.
+4. In the launcher, open **Mods**, import `marlo.zip` and turn it on.
+
+Marlo asks for a spot once Resident Services is a building and you have fewer than ten villagers. He gives you a kit, you set it down,
+and he opens the next morning.
+
+## Settings
+
+Press F1 in the game and open **Mods**: prices, what he pays, rod perks, opening hours, whether he may move in, and more.
+
+## Good to know
+
+- **Leave the mod on once Marlo lives on your island.** If the island loads without it, his rods, baits, furniture, photo and poster disappear from
+  your pockets, and his house is emptied. Turn the mod back on and he gets his house back, but not the things you lost.
+  If another villager has moved into his plot by then, he asks for a new one.
+- It adds items 6401 to 6406 and 14987 to 14999, and villager `bea16`. It can't be used with another mod that adds items or a villager with the same numbers.
+- All texts are in English.
+- Not tested online or with visitors.
+
+## What is in this repository
+
+- `scripts/`: all of the mod's Luau scripts, as they go into the mod (`main.luau` is the shop, `look.luau` the drawing, `ranks.luau` the
+  customer ranks, `letter.luau` his letters, `quests.luau` the quests, `bait.luau` and `rods.luau` the baits and rods, `counter.luau`,
+  `hours.luau`, `movein.luau` and `stay.luau` his house, place and hours).
+- No game files, and none of the mod's pictures, models or tables: those are made on your own PC from your own game by **Make Marlo.html**
+  in the release download.
+
+## Credits
+
+- (author name): idea, design choices and testing.
+- Nintendo: the original game, its characters, and the game parts the mod builds on.
+- Claude (Anthropic), https://claude.ai: wrote the code and made the art (see below).
+- Project Horizons and its mod kit.
+
+## AI disclosure
+
+The ideas, the design choices and the testing are the author's. Claude (Anthropic) wrote the code and made the art.
+
+## License
+
+Downloading and playing: yes. Reuploading, changing or reusing parts: please ask first. Selling: no.
+
+This is a fan-made mod. It is not made or approved by Nintendo. Animal Crossing is a trademark of Nintendo. No game files are included.
