@@ -61,7 +61,7 @@ Press F1 in the game and open **Mods**: prices, what he pays, rod perks, opening
 
 ## Credits
 
-- (author name): idea, design choices and testing.
+- Loathe: idea, design choices and testing.
 - Nintendo: the original game, its characters, and the game parts the mod builds on.
 - Claude (Anthropic), https://claude.ai: wrote the code and made the art (see below).
 - Project Horizons and its mod kit.
