@@ -31,10 +31,10 @@ A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), 
 
 ## Install
 
-1. Download `Marlos-Tackle-1.1.0.zip` from [Releases](https://github.com/issac2143/Marlos-Tackle/releases) and unzip it.
-2. Open **Make Marlo.html** in an up-to-date browser and follow it. It makes `marlo.zip` from your own game files. Nothing is uploaded.
-3. Close the game and **make a copy of its `user` folder**. That is your island.
-4. In the launcher, open **Mods**, import `marlo.zip` and turn it on.
+1. Close the game and **make a copy of its `user` folder**. That is your island.
+2. Download `Marlos-Tackle-1.1.0.zip` from [Releases](https://github.com/issac2143/Marlos-Tackle/releases) and unzip it.
+3. Drag the `marlo` folder into the game's `mods` folder (next to `config.ini`), or import the zip in the launcher's **Mods**.
+4. In the launcher, open **Mods** and turn **Marlo's Tackle** on.
 
 Marlo asks for a spot once Resident Services is a building and you have fewer than ten villagers. He gives you a kit, you set it down,
 and he opens the next morning.
@@ -57,8 +57,7 @@ Press F1 in the game and open **Mods**: prices, what he pays, rod perks, opening
 - `scripts/`: all of the mod's Luau scripts, as they go into the mod (`main.luau` is the shop, `look.luau` the drawing, `ranks.luau` the
   customer ranks, `letter.luau` his letters, `quests.luau` the quests, `bait.luau` and `rods.luau` the baits and rods, `counter.luau`,
   `hours.luau`, `movein.luau` and `stay.luau` his house, place and hours).
-- No game files, and none of the mod's pictures, models or tables: those are made on your own PC from your own game by **Make Marlo.html**
-  in the release download.
+- The finished mod, with its pictures, models and tables, is the download on [Releases](https://github.com/issac2143/Marlos-Tackle/releases).
 
 ## Credits
 
@@ -75,4 +74,4 @@ The ideas, the design choices and the testing are the author's. Claude (Anthropi
 
 Downloading and playing: yes. Reuploading, changing or reusing parts: please ask first. Selling: no.
 
-This is a fan-made mod. It is not made or approved by Nintendo. Animal Crossing is a trademark of Nintendo. No game files are included.
+This is a fan-made mod. It is not made or approved by Nintendo. Animal Crossing is a trademark of Nintendo.
