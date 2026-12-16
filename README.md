@@ -5,7 +5,7 @@ A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), 
 
 > **Before you play:** back up your save (the game's `user` folder). Game version 3.0.3 only. English texts. Not tested online.
 
-![Marlo's shop](screenshots/1_marlo_log_cabin.png)
+![Marlo's Tackle](screenshots/1_thumbnail.jpg)
 
 ## What you get
 
@@ -25,8 +25,9 @@ A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), 
 
 | | |
 | --- | --- |
-| ![Rods](screenshots/4_rods.png) | ![Fish of the day](screenshots/5_fish_of_the_day.png) |
-| ![Worm bait in the water](screenshots/6_worm_bait_in_water.png) | ![How many?](screenshots/7_how_many.png) |
+| ![Visit the shop](screenshots/2_shop.jpg) | ![Meet Marlo](screenshots/3_talk.jpg) |
+| ![6 new rods](screenshots/4_rods.jpg) | ![Moonlight rod](screenshots/5_moonlight.jpg) |
+| ![Fish of the day](screenshots/6_quest.jpg) | |
 
 ## Install
 
