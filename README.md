@@ -3,6 +3,10 @@
 A new villager for your island: Marlo, a lazy bear who runs a fishing shop out of his house.
 A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), the PC version of Animal Crossing: New Horizons 3.0.3.
 
+## [⬇ Download Marlo's Tackle 1.1.0](https://github.com/issac2143/Marlos-Tackle/releases/download/v1.1.0/Marlos-Tackle-1.1.0.zip)
+
+Take **Marlos-Tackle-1.1.0.zip** from Releases, not "Source code" or the green Code button: those hold only the scripts, without the mod's `romfs` files.
+
 > **Before you play:** back up your save (the game's `user` folder). Game version 3.0.3 only. English texts. Not tested online.
 
 ![Marlo's Tackle](screenshots/1_thumbnail.jpg)
@@ -32,7 +36,7 @@ A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), 
 ## Install
 
 1. Close the game and **make a copy of its `user` folder**. That is your island.
-2. Download `Marlos-Tackle-1.1.0.zip` from [Releases](https://github.com/issac2143/Marlos-Tackle/releases) and unzip it.
+2. Download [`Marlos-Tackle-1.1.0.zip`](https://github.com/issac2143/Marlos-Tackle/releases/download/v1.1.0/Marlos-Tackle-1.1.0.zip) (not "Source code") and unzip it. You get a `marlo` folder with `romfs` in it.
 3. Drag the `marlo` folder into the game's `mods` folder (next to `config.ini`), or import the zip in the launcher's **Mods**.
 4. In the launcher, open **Mods** and turn **Marlo's Tackle** on.
 
