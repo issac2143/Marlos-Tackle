@@ -30,7 +30,7 @@ A Luau mod for [Project Horizons](https://github.com/ProjectHorizons/Horizons), 
 
 ## Install
 
-1. Download `Marlos-Tackle-1.1.0.zip` from [Releases](../../releases) and unzip it.
+1. Download `Marlos-Tackle-1.1.0.zip` from [Releases](https://github.com/issac2143/Marlos-Tackle/releases) and unzip it.
 2. Open **Make Marlo.html** in an up-to-date browser and follow it. It makes `marlo.zip` from your own game files. Nothing is uploaded.
 3. Close the game and **make a copy of its `user` folder**. That is your island.
 4. In the launcher, open **Mods**, import `marlo.zip` and turn it on.
