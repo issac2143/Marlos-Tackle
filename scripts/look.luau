@@ -308,6 +308,9 @@ function look.nameOf(window, list, name, count)
     window:image({
         y = function() return -201 + sway(1.2, 0, 3) end, width = 64, height = 18, texture = "Layout_MarloBeak", color = CREAM,
         visible = function()
+            if list.props.visible == false then -- the goods are hidden ("How many?")
+                return false
+            end
             local line = ((index() or 1) - 1) // COLUMNS
             return (count() - 1) // COLUMNS > math.max(line, 1)
         end,

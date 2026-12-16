@@ -4,6 +4,7 @@
 
 - Customer ranks. Every fish you bring Marlo for his quests counts. At 3 you are a Regular, at 10 a Good bud, at 25 his Best bud.
   Each rank brings a letter with special bait, and he greets you more warmly.
+  Fish brought to him before 1.1.0 don't count: everyone starts at 0.
 - His Best bud also gets a second letter with a new item: Marlo's big-catch photo.
 - In the shop, Y asks "How many?": pick the number with left and right (L and R for ten), then A.
 
