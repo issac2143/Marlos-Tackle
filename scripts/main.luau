@@ -7,6 +7,7 @@ local hours = require("./hours")
 local counter = require("./counter")
 local look = require("./look")
 local movein = require("./movein")
+local building = require("./building")
 local rods = require("./rods")
 local quests = require("./quests")
 local reminder = require("./reminder")
@@ -26,7 +27,6 @@ local settings = game.settings({
     { "atCounter", true, name = "Marlo stays behind his counter", info = "Off: at home he walks around and talks as any villager" },
     { "shopSounds", true, name = "The shop sounds like water", info = "Drips, plops and splashes in Marlo's menus" },
     { "music", true, name = "Radio in Marlo's shop", info = "Plays a song of the sea. Off: it is gone the next time you come in" },
-    { "movesIn", true, name = "Marlo may open his shop here", info = "He asks for a spot once Resident Services is a building and there is room for a villager" },
 })
 
 rods.isOn = function()
@@ -48,8 +48,8 @@ counter.hasRadio = function()
     return settings.music
 end
 sounds.isShop = counter.isMinded
-movein.isOn = function()
-    return settings.movesIn
+building.hasRadio = function()
+    return settings.music
 end
 stay.isOn = function()
     return settings.stays
@@ -141,7 +141,6 @@ local function today()
 end
 
 quests.today = today
-movein.today = today
 
 local function decorOf(day)
     local pool, state = table.clone(DECOR), day % 2147483646 + 1
@@ -702,24 +701,35 @@ tour = screen.new({
     end,
 })
 
-local ASKS, TELLS = "asks", "tells" -- his quests, what all of it is for
+local ASKS, TELLS, MOVES = "asks", "tells", "moves"
+local told -- what he says when he opens again after an answer -- his quests, what all of it is for
 local picked, greeting, isFirst -- the tab to open once he is done (or ASKS or TELLS), what he says, whether you never were here
-local buttons
+local buttons, holder
+local isChat = false -- "Just talking": his balloon stays, he says a new line and the answers are the other ones
 local greeted = look.speech(function() return look.lines(greeting or "", 36) end, function()
-    greet:focus(buttons[if isFirst then 4 else 1])
+    greet:focus(buttons[if isFirst and not isChat then 3 else 1])
 end)
+
 greet = screen.new({
     color = ORANGE, guides = false, fade = 0,
     onUpdate = talking(greeted, function() return greet end),
     onBack = function()
+        if isChat then -- one step back, in the same balloon
+            greeted.press(function() greet.showMain() end)
+            return
+        end
         greeted.press(function()
             greeted.leave(function() greet:close() end)
         end)
     end,
     onOpen = function()
         restock()
-        if isBack then
-            greeting, isFirst, isBack = "So, what'll it be, bud?", false, false
+        isChat = false
+        if holder then greet.showAnswers() end
+        if told then
+            greeting, isFirst, told = told, false, nil
+        elseif isBack then
+            greeting, isFirst, isBack = "So, what'll it be?", false, false
         else
             local bargain = special() and about(special())
             greeting, isFirst = greetingFor(today(), bargain and bargain.name, quests.day())
@@ -729,21 +739,20 @@ greet = screen.new({
     build = function(root)
         -- As the game's talks: what he says at the bottom, the answers above it at the right
         look.talk(root, nil, greeted)
-        local function answer(text, tab)
-            return { text = text, onPress = function()
-                picked = tab
-                greeted.leave(function() greet:close() end)
-            end }
-        end
-        buttons = look.answers(root, {
-            answer("Show me the shop!", TABS[1]), answer("I've got fish to sell.", SELL), answer("Need any fish?", ASKS),
-            answer("How's it all work?", TELLS), answer("Just sayin' hi.", nil),
-        }, greeted)
+        holder = root:group({ width = 1920, height = 1080 })
+        greet.showAnswers()
     end,
     onClose = function()
         if picked == ASKS then
             picked = nil
             quests.open()
+        elseif picked == MOVES then
+            picked = nil
+            local me = acnh.me()
+            told = if me and me:give(building.KIT, 1) > 0
+                then "Here's a kit. Set it down where you want me, and I'll be moved in by mornin'."
+                else "I'd hand you a kit, but your pockets are full. Make some room and ask again."
+            greet:open()
         elseif picked == TELLS then
             picked = nil
             tour:open()
@@ -753,6 +762,57 @@ greet = screen.new({
         end
     end,
 })
+
+-- The answers of the first question, or of "Just talking": the balloon is the same, so nothing closes and opens
+function greet.showAnswers()
+    holder:clear()
+    local function answer(text, tab)
+        return { text = text, onPress = function()
+            picked = tab
+            greeted.leave(function() greet:close() end)
+        end }
+    end
+    local all
+    if isChat then
+        all = { answer("Need any fish?", ASKS), answer("How's it all work?", TELLS) }
+        if movein.hasHouse() then
+            table.insert(all, answer("I wanna move your shop.", MOVES))
+        end
+        table.insert(all, { text = "Never mind.", onPress = function() greet.showMain() end })
+    else
+        all = {
+            answer("Let's shop!", TABS[1]), answer("I've got fish to sell.", SELL),
+            { text = "Just talking.", onPress = function()
+                isChat, greeting = true, "Sure thing. What's on your mind?"
+                greet.showAnswers()
+                greeted.start()
+            end },
+        }
+    end
+    buttons = look.answers(holder, all, greeted)
+end
+
+function greet.showMain()
+    isChat, greeting = false, "So, what'll it be?"
+    greet.showAnswers()
+    greeted.start()
+end
+
+-- Way out: a screen that opens but never gets on the screen (seen in his shop, 2026-12-18: invisible, B did nothing) closes itself
+local stuck = 0
+game.onFrame(function()
+    local isOpen = greet.isOpen or tour.isOpen
+    if isOpen and not (greeted.isReady or touring.isReady) then
+        stuck += 1
+        if stuck == 240 then
+            print("GREET stuck: closing it, greet.isReady=" .. tostring(greet.isReady))
+            if greet.isOpen then greet:close() end
+            if tour.isOpen then tour:close() end
+        end
+    else
+        stuck = 0
+    end
+end)
 
 local heard, free = false, 0 -- whether he spoke in the talk that is on, for how many frames it seems over
 

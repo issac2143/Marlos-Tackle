@@ -8,8 +8,13 @@ local marlo = who.marlo
 local types = acnh.types
 
 local ID = "^bea16/AIC:Indoor"
-local SPOT = vector.create(160, 0, 145) -- the room's floor is x and z 130 to 190, the counter x 150 to 180, z 150 to 160
-local FRONT = { left = 148, right = 182, back = 160, front = 176 } -- where customers stand
+-- Where he minds the shop: his spot and where customers stand. In his house the room's floor is x and z 130 to 190, the counter
+-- x 150 to 180, z 150 to 160. His own shop building is a copy of Lottie's office (stage name WherearenOffice): the long counter at
+-- x 140 to 180, z 150 to 158 (tools/make_marlo_room.py). Lottie's real office never has him in it, so there it stays the game's.
+local PLACES = {
+    { stage = "^NpcHouse", isHome = true, spot = vector.create(165, 0, 145), front = { left = 153, right = 187, back = 160, front = 176 } },
+    { stage = "^WherearenOffice", spot = vector.create(165, 0, 145), front = { left = 153, right = 187, back = 160, front = 176 } },
+}
 local BESIDE, SLACK = 17, 1.5 -- how near to him A counts too, how far he may be off his spot
 local PUT = 0x1d39778 -- (NpcActor, position, angle: 0 faces the front, ?): as ActionNpcSetPos does it
 local ACTOR, TEXT = 0x48, 0x20 -- of a TalkEvent: whose it is; of an EventParam
@@ -26,8 +31,26 @@ local HOME = 1
 
 local counter = { isOn = function() return true end, onAsk = function() end, hasRadio = function() return true end } -- main.luau puts its own here
 
+local around = acnh.watch("NpcActor", function(npc)
+    return if string.find(npc.name:text(), ID) then npc else nil
+end)
+
+-- The place he minds the shop in, if the player is in one with him
+local function place()
+    local stage = acnh.stage()
+    for _, at in PLACES do
+        if string.find(stage, at.stage) then
+            if at.isHome and (hours.place or HOME) ~= HOME then
+                return nil
+            end
+            return if at.isHome or around()[1] ~= nil then at else nil
+        end
+    end
+    return nil
+end
+
 local function isShop()
-    return counter.isOn() and (hours.place or HOME) == HOME and string.find(acnh.stage(), "^NpcHouse") ~= nil
+    return counter.isOn() and place() ~= nil
 end
 
 local function isHis(action)
@@ -86,35 +109,38 @@ acnh.actions.SetIsStartNeedActivity.run:replace(function(original, action, ...)
     end
 end)
 
-local around = acnh.watch("NpcActor", function(npc)
-    return if string.find(npc.name:text(), ID) then npc else nil
-end)
-
 local function away(a, b)
     return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
 end
 
-local him -- while he is there
+local him, at -- while he is there: him, and the place
 local isAsking = false
+local seen = 0 -- frames he has been there
 
 -- Whether the player is in the shop with him
 function counter.isMinded()
-    return (hours.place or HOME) == HOME and string.find(acnh.stage(), "^NpcHouse") ~= nil and around()[1] ~= nil
+    return place() ~= nil and around()[1] ~= nil
 end
 
 game.onFrame(function()
-    him = if isShop() then around()[1] else nil
+    at = if counter.isOn() then place() else nil
+    him = if at then around()[1] else nil
     if not him then
         isAsking = false
+        seen = 0
         return
     end
-    if away(him.body.position, SPOT) > SLACK then
-        local at, angle = mem.temp(12), mem.temp(4)
-        mem.write("f32", at, SPOT.x)
-        mem.write("f32", at + 4, SPOT.y)
-        mem.write("f32", at + 8, SPOT.z)
+    local spot = at.spot
+    -- In his shop he came out facing the wall (seen 2026-12-18): turn him to the room as he shows up, again as the game settles him
+    seen += 1
+    local isTurn = not at.isHome and (seen == 1 or seen == 20 or seen == 60)
+    if isTurn or away(him.body.position, spot) > SLACK then
+        local to, angle = mem.temp(12), mem.temp(4)
+        mem.write("f32", to, spot.x)
+        mem.write("f32", to + 4, spot.y)
+        mem.write("f32", to + 8, spot.z)
         mem.write("s32", angle, 0)
-        game.call(game.base + PUT, "v(pppb)", him._address, at, angle, false)
+        game.call(game.base + PUT, "v(pppb)", him._address, to, angle, false)
     end
     makeWait(him)
     if isAsking then
@@ -129,12 +155,12 @@ types.PlayerInput.update:after(function(input)
     if not him or not player or not input.pressed.act then
         return
     end
-    local state, at = tostring(player:state()), player.body.position
+    local state, by, front = tostring(player:state()), player.body.position, at.front
     if state ~= "wait" and state ~= "move" and state ~= "turn" then
         return
     end
-    local isAtCounter = at.x > FRONT.left and at.x < FRONT.right and at.z >= FRONT.back and at.z < FRONT.front
-    if isAtCounter or away(at, SPOT) < BESIDE then
+    local isAtCounter = by.x > front.left and by.x < front.right and by.z >= front.back and by.z < front.front
+    if isAtCounter or away(by, at.spot) < BESIDE then
         mem.write("u64", input.pressed._address, 0)
         isAsking = true
     end
@@ -148,8 +174,8 @@ local PLAN = {
     { 14994, 0, 34, 26, 0, 0 }, { 14994, 0, 36, 26, 0, 0 }, { 14995, 0, 30, 30, 0, 0 }, { 12768, 5, 34, 30, 0, 0 },
     { 12713, 2, 34, 30, 2, 1 }, { 1266, 0, 26, 30, 0, 0 }, { 787, 0, 26, 30, 0, 1 }, { 14994, 0, 26, 28, 1, 0 },
     { 7838, 0, 26, 32, 1, 0 }, { 14994, 0, 36, 30, 3, 0 }, { 2250, 0, 36, 32, 3, 0 }, { 13210, 2, 36, 36, 3, 0 },
-    { 14997, 0, 30, 24, 0, 2 }, { 11127, 0, 27, 24, 0, 2 }, { 12486, 0, 35, 24, 0, 2 }, { 14996, 0, 28, 24, 1, 3 },
-    { 14996, 0, 33, 24, 1, 3 }, { 11128, 0, 33, 24, 3, 5 }, { 14996, 0, 28, 24, 3, 5 }, { 7361, 0, 29, 32, 0, 6 },
+    { 14997, 0, 30, 24, 0, 2 }, { 11127, 0, 27, 24, 0, 2 }, { 12486, 0, 35, 24, 0, 2 }, { 14996, 0, 27, 24, 1, 3 },
+    { 14996, 0, 32, 24, 1, 3 }, { 11128, 0, 33, 24, 3, 5 }, { 14996, 0, 28, 24, 3, 5 }, { 7361, 0, 29, 32, 0, 6 },
 }
 local COUNTER, BARREL, RADIO, NOTHING = 14995, 1266, 787, 0xfffe -- ours, FtrPirateBarrel, FtrRadicase (a tape deck: the portable radio plays no songs)
 local THINGS, THING, PLOTS = 36, 12, 10
@@ -258,10 +284,29 @@ game.onFrame(function()
     end
 end)
 
+-- His shirt: villagers change what they wear (seen 2026-12-18: a striped one over his green pocket tee). What he "usually" wears and
+-- the shirt of his stock go back to his own, so the next time he is made (going in his shop) it is green again
+local SHIRT, USUALLY, WEARS = 8355, 0x13214, 0x125ec -- the green pocket tee; of SaveAnimal: the SaveItemName of what he usually wears
 game.onFrame(function()
     frame += 1
     if frame % 60 == 0 and acnh.stage() == "MainField" and who.isHome() then
         counter.arrange()
+    end
+    if frame % 30 == 7 and acnh.stage() == "MainField" then
+        local land, index = acnh.land(), marlo()
+        if land and index then
+            local animal = land.Npc.NpcVillager._address + index * acnh.types.SaveAnimal.size
+            local usually = mem.read("u16", animal + USUALLY)
+            if usually ~= SHIRT then
+                print("Marlo's shirt was " .. usually .. ", back to " .. SHIRT)
+                mem.write("u16", animal + USUALLY, SHIRT)
+            end
+            local wears = mem.read("u16", animal + WEARS)   -- TopsData.ItemName: what he has on right now
+            if wears ~= SHIRT then
+                print("Marlo wears " .. wears .. ", back to " .. SHIRT)
+                mem.write("u16", animal + WEARS, SHIRT)
+            end
+        end
     end
 end)
 

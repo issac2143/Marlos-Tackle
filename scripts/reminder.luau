@@ -4,6 +4,7 @@ local acnh = require("@acnh")
 local screen = require("@acnh/screen")
 local quests = require("./quests")
 local who = require("./who")
+local movein = require("./movein")
 
 local reminder = { isOn = function() return true end } -- main.luau puts its setting here
 
@@ -37,7 +38,7 @@ game.onFrame(function()
     end
     local state = tostring(player:state())
     if string.sub(state, 1, 3) == "rod" then
-        before = before or (if who.isHome() and who.marlo() then carried() else nil)
+        before = before or (if who.isHome() and (who.marlo() or movein.hasHouse()) then carried() else nil)
     elseif before and (state == "wait" or state == "move") then -- he is done showing it
         local had = before
         before = nil

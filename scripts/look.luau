@@ -487,7 +487,7 @@ end
 function look.answers(root, list, speech)
     local tall = math.max(#list * 82 + 172, 420)
     local balloon, buttons = root:group({
-        x = 600, y = tall / 2 - 100, width = 600, height = tall, scale = speech and speech.answerSize, alpha = speech and speech.answerAlpha,
+        x = 600, y = math.min(tall / 2 - 100, 530 - tall / 2), width = 600, height = tall, scale = speech and speech.answerSize, alpha = speech and speech.answerAlpha,
     }), {}
     corners(balloon, "Answer", 150, tall / 4, 300, tall / 2, TALK)
     for i, answer in list do

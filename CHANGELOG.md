@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 (in development, not released)
+
+- Marlo's shop is now its own building on the island, built with a kit. He takes no villager place.
+- Source scripts only on this branch. The game-derived models and textures are not included; the finished download comes with the release.
+
 ## 1.1.0
 
 - Customer ranks. Every fish you bring Marlo for his quests counts. At 3 you are a Regular, at 10 a Good bud, at 25 his Best bud.
